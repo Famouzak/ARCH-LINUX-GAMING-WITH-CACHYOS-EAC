@@ -342,9 +342,12 @@ nano ~/.config/umbriel/config.toml
 Adjust the following section in `~/.config/umbriel/config.toml`:
 ```toml
 [general]
-autostart = ["noctalia", "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"]
-mod_key = "Super"
-xwayland = true
+autostart = [
+    "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP",
+    "gnome-keyring-daemon --start --components=pkcs11,secrets,ssh",
+    "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1",
+    "noctalia"
+]
 
 [keybinds]
 # Set Alacritty as the default terminal:
