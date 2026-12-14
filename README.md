@@ -61,6 +61,8 @@ mount -o "$BTRFS_OPTS,subvol=@var_log" /dev/nvme0n1p3 /mnt/var/log
 mount -o "$BTRFS_OPTS,subvol=@pkg" /dev/nvme0n1p3 /mnt/var/cache/pacman/pkg
 
 mount /dev/nvme0n1p1 /mnt/boot/efi
+
+# Mount other storage (WD BLUE HDD)
 mount /dev/sda1 /mnt/mnt/wdblue
 ```
 
